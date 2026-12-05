@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101827">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSSAINI AI</title>
+
+<style>
+body {
+ background: #101827;
+ color: white;
+ font-family: Arial;
+ text-align: center;
+ padding: 20px;
+}
+h1 { color: #00e5ff; }
+#chat {
+ background: #202c40;
+ padding: 20px;
+ border-radius: 15px;
+ min-height: 150px;
+}
+input {
+ padding: 13px;
+ width: 90%;
+ border-radius: 10px;
+ margin-top: 20px;
+}
+button {
+ padding: 14px;
+ margin: 10px;
+ border: none;
+ border-radius: 12px;
+ background: #00bcd4;
+}
+</style>
+</head>
+
+<body>
+
+<h1>HUSSAINI AI 🤖</h1>
+<p>Mataimakinka na zamani</p>
+
+<div id="chat">
+<p>Sannu! Ni ne HUSSAINI AI.</p>
+</div>
+
+<input id="msg" placeholder="Rubuta tambayarka...">
+
+<br>
+
+<button onclick="send()">Aika</button>
+<button onclick="speak()">🎙️ Yi magana</button>
+
+<script>
+function send() {
+let q = document.getElementById("msg").value;
+document.getElementById("chat").innerHTML +=
+"<p>Kai: " + q + "</p>";
+document.getElementById("chat").innerHTML +=
+"<p>HUSSAINI AI: Sannu! Na ji tambayarka.</p>";
+}
+
+function speak() {
+let voice = new webkitSpeechRecognition();
+voice.lang = "ha-NG";
+voice.start();
+
+voice.onresult = function(event) {
+document.getElementById("msg").value =
+event.results[0][0].transcript;
+};
+}
+</script>
+
+</body>
+</html>
